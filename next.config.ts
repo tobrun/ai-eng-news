@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      // The old Vercel address forwards to the site's own domain, path and query kept.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "ai-eng-news.vercel.app" }],
+        destination: "https://news.tobrun.com/:path*",
+        permanent: true,
+      },
       { source: "/page/1", destination: "/", permanent: true },
       { source: "/topics/:topic/page/1", destination: "/topics/:topic", permanent: true },
     ];
